@@ -255,7 +255,7 @@ function applyShotPreset(name) {
     game.bullets.push({ x: 680, y: 460, vx: 420, vy: -480, radius: 5, life: 1, damage: 1 });
     game.bullets.push({ x: 700, y: 450, vx: 520, vy: -380, radius: 5, life: 1, damage: 1 });
     game.bullets.push({ x: 660, y: 470, vx: 320, vy: -540, radius: 5, life: 1, damage: 1 });
-    game.floaters.push({ x: 620, y: 440, text: 'SPREAD SHOT  12s', life: 1.2, max: 1.2, color: '#ff9f1c' });
+    game.floaters.push({ x: 620, y: 440, text: 'SPREAD SHOT', life: 1.2, max: 1.2, color: '#ff9f1c' });
     game.banner = 'WAVE 3 — DASHERS INBOUND';
     game.bannerTimer = 1.6;
   } else if (name === 'gameover') {

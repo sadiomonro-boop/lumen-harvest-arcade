@@ -15,8 +15,19 @@ export const ENEMY_TYPES = {
 
 export function spawnEnemy(game, type, x, y) {
   const def = ENEMY_TYPES[type];
-  const px = x !== undefined ? x : pickEdgeX(game);
-  const py = y !== undefined ? y : pickEdgeY(game);
+  let px = x;
+  let py = y;
+  if (px === undefined && py === undefined) {
+    // One shared side roll per spawn, so the enemy always lands on an
+    // arena edge. Two independent rolls could pair an X-edge with a
+    // Y-edge and drop the enemy mid-arena, even on top of the player.
+    const pos = pickEdgePosition();
+    px = pos.x;
+    py = pos.y;
+  } else {
+    if (px === undefined) px = pickEdgeX();
+    if (py === undefined) py = pickEdgeY();
+  }
   game.enemies.push({
     type,
     x: px,
@@ -38,7 +49,18 @@ export function spawnEnemy(game, type, x, y) {
   });
 }
 
-function pickEdgeX(game) {
+// One shared side roll (0=top, 1=bottom, 2=left, 3=right) used when a
+// spawn supplies neither coordinate. Deriving both axes from the same
+// side guarantees the enemy lands on an arena edge, never mid-arena.
+function pickEdgePosition() {
+  const side = Math.floor(Math.random() * 4);
+  if (side === 0) return { x: rand(40, VIEW_W - 40), y: 110 };
+  if (side === 1) return { x: rand(40, VIEW_W - 40), y: VIEW_H - 30 };
+  if (side === 2) return { x: 30, y: rand(120, VIEW_H - 40) };
+  return { x: VIEW_W - 30, y: rand(120, VIEW_H - 40) };
+}
+
+function pickEdgeX() {
   const side = Math.floor(Math.random() * 4);
   if (side === 0) return rand(40, VIEW_W - 40);
   if (side === 1) return rand(40, VIEW_W - 40);
@@ -46,7 +68,7 @@ function pickEdgeX(game) {
   return VIEW_W - 30;
 }
 
-function pickEdgeY(game) {
+function pickEdgeY() {
   const side = Math.floor(Math.random() * 4);
   if (side === 0) return 110;
   if (side === 1) return VIEW_H - 30;
