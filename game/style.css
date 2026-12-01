@@ -1,0 +1,30 @@
+/* Lumen Harvest — page shell. The game itself is drawn on the canvas;
+   this stylesheet only centres it and keeps the page dark. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #05081a; }
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+.stage { width: min(1280px, 100vw); padding: 12px; }
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 60px rgba(46, 196, 182, 0.25);
+  cursor: crosshair;
+  background: #0b1130;
+  outline: none;
+}
+canvas:focus-visible { box-shadow: 0 0 0 3px #ffe066, 0 0 60px rgba(46, 196, 182, 0.25); }
+.foot {
+  margin: 10px 4px 0;
+  color: #9db4d8;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
